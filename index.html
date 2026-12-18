@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakshi-Protocol · Independent verification for AI systems and analytics</title>
+<meta name="description" content="Sakshi-Protocol checks every claim an AI or analytics output makes against evidence, before anyone acts on it. Deterministic, model-agnostic, and recorded with its evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#160F2E; --slate:#4B4566; --mute:#7B7596; --rule:#E4DDF5;
+    --mist:#F4F1FB; --white:#ffffff; --accent:#6D28D9; --accent-dark:#5B21B6; --accent-soft:#EFE7FF;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
+  .top .wrap{display:flex;align-items:center;gap:32px;height:68px}
+  .brand{text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+  .brand span{font-weight:500;font-size:15px;color:var(--slate)}
+  nav.menu{display:flex;gap:26px;margin-left:auto;font-size:15.5px}
+  nav.menu a{text-decoration:none;color:var(--slate)}
+  nav.menu a:hover{color:var(--ink)}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15.5px;padding:11px 18px;border-radius:6px;background:var(--accent);color:#fff;white-space:nowrap}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+  .btn.ghost:hover{border-color:var(--ink);background:transparent}
+
+  section{padding:96px 0}
+  h1,h2{text-wrap:balance}
+  h1{font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.025em;font-weight:700}
+  h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700;max-width:24ch}
+  h3{font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:650}
+  .lead{font-size:19px;color:var(--slate);max-width:60ch;margin-top:18px}
+
+  /* intro */
+  .intro{padding:84px 0 88px}
+  .intro .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
+  .intro p.sub{font-size:19.5px;color:var(--slate);margin-top:22px;max-width:46ch}
+  .benefits{list-style:none;margin-top:28px;display:grid;gap:10px}
+  .benefits li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+  .benefits svg{flex:none;margin-top:5px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .shot{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--white);box-shadow:0 24px 48px -28px rgba(18,24,32,.35)}
+  .shot-cap{font-size:14px;color:var(--mute);margin-top:12px}
+
+  /* pipeline */
+  .how{background:var(--mist)}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;counter-reset:s}
+  .steps li{padding:26px 26px 0 0;border-top:2px solid var(--ink);position:relative;counter-increment:s}
+  .steps li + li{padding-left:0}
+  .steps li::before{content:counter(s);display:block;font-weight:700;font-size:15px;color:var(--accent);margin-bottom:14px}
+  .steps h3{margin-bottom:8px}
+  .steps p{color:var(--slate);font-size:16px;max-width:30ch}
+  .steps li:last-child{border-top-color:var(--accent)}
+
+  /* suite */
+  .row{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;margin-top:80px}
+  .row.flip .text{order:2}
+  .row .text p{color:var(--slate);margin-top:14px}
+  .row .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px;margin-bottom:16px}
+  .row ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+  .row ul li{padding-left:18px;position:relative;color:var(--ink)}
+  .row ul li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .deploy{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:96px;padding-top:40px;border-top:1px solid var(--rule)}
+  .deploy h3{font-size:18px}
+  .deploy p{color:var(--slate);font-size:16px;margin-top:6px}
+
+  /* partners */
+  .partners{background:var(--mist)}
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+  .ways > div{border-top:2px solid var(--accent);padding-top:22px}
+  .ways p{color:var(--slate);font-size:16px;margin-top:10px}
+  .partner-cta{margin-top:40px;font-weight:600}
+  .partner-cta a{color:var(--accent);text-underline-offset:4px}
+  .partner-cta a:hover{color:var(--accent-dark)}
+
+  /* cta */
+  .cta .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+  .cta .note{font-size:15px;color:var(--mute);margin-top:22px;max-width:52ch}
+  .promises{list-style:none;display:grid;gap:18px}
+  .promises li{border-left:2px solid var(--accent);padding-left:18px}
+  .promises b{display:block}
+  .promises span{color:var(--slate);font-size:16px}
+
+  /* about */
+  .about{border-top:1px solid var(--rule)}
+  .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+  .about p{color:var(--slate);margin-top:14px}
+  .about p:first-child{margin-top:0}
+
+  footer{background:var(--mist);padding:56px 0 40px;font-size:15px;color:var(--slate)}
+  footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer .brand{font-size:18px;color:var(--ink)}
+  footer ul{list-style:none;display:grid;gap:8px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--ink);text-decoration:underline}
+  footer .base{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:22px;margin-top:8px;font-size:14px;color:var(--mute)}
+
+  @media (max-width:980px){
+    nav.menu{display:none}
+    .top .btn{margin-left:auto}
+    .intro .wrap,.row,.cta .wrap,.about .wrap{grid-template-columns:1fr;gap:40px}
+    .row.flip .text{order:0}
+    .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+    .deploy,.ways{grid-template-columns:1fr}
+    footer .wrap{grid-template-columns:1fr 1fr}
+    footer .wrap > div:first-child{grid-column:1/-1}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px}
+    section{padding:72px 0}
+    .top .btn{padding:9px 13px;font-size:14.5px}
+    .brand span{display:none}
+    .steps{grid-template-columns:1fr}
+    
+  }
+
+  #deploy .deploy{margin-top:48px;padding-top:0;border-top:0}
+  #deploy .deploy > div{border-top:2px solid var(--accent);padding-top:22px}
+
+  /* protocol additions */
+  .flow{background:var(--mist);border:1px solid var(--rule);border-radius:10px;padding:28px}
+  .flow svg{width:100%;height:auto;display:block}
+  .flow .shot-cap{margin-top:14px}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 48px;margin-top:48px}
+  .why > div{border-top:2px solid var(--accent);padding-top:22px}
+  .why p{color:var(--slate);font-size:16px;margin-top:10px}
+  .evidence{background:var(--mist)}
+  .ev{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;margin-top:48px;align-items:start}
+  .chart{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:28px 28px 22px}
+  .chart h3{font-size:17px;margin-bottom:4px}
+  .chart .sub{color:var(--mute);font-size:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--slate)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+  .group{margin-top:22px}
+  .group > b{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+  .bar{display:grid;grid-template-columns:1fr 46px;align-items:center;gap:10px;margin:5px 0}
+  .track{height:14px;background:#eef1f4;border-radius:3px;position:relative;overflow:hidden}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+  .bar em{font-style:normal;font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .c0{background:#b8c0c9}.c1{background:#7fb8ab}.c2{background:#7C3AED}.c3{background:#c48a1d}
+  .facts{list-style:none;display:grid;gap:22px}
+  .facts li{border-left:2px solid var(--accent);padding-left:18px}
+  .facts b{display:block;font-size:17px}
+  .facts span{color:var(--slate);font-size:16px}
+  .fine{color:var(--mute);font-size:14px;margin-top:22px;max-width:90ch}
+  .deploy a,.uses a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+  .uses{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:48px}
+  .uses > div{border-top:2px solid var(--accent);padding-top:22px}
+  .uses p{color:var(--slate);font-size:16px;margin-top:10px}
+  @media (max-width:980px){
+    .why,.ev{grid-template-columns:1fr}
+    .uses{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .uses{grid-template-columns:1fr}
+    .flow{padding:18px}
+  }
+
+  /* deck theme */
+  header.top{background:rgba(13,6,35,.94);border-bottom:1px solid #34245F}
+  header.top .brand,footer .brand{color:#f5f7fa}
+  header.top .brand span{color:#BDB3DD}
+  nav.menu a{color:#BDB3DD}
+  nav.menu a:hover{color:#fff}
+  .intro{background:linear-gradient(170deg,#0D0623 0%,#22105A 100%);position:relative;overflow:hidden}
+  .intro::before{content:"";position:absolute;inset:0;background:url(assets/hero-waves.svg) center/cover no-repeat;pointer-events:none}
+  .intro .wrap{position:relative}
+  .intro h1{color:#f7f8fa}
+  .intro p.sub{color:#BDB3DD}
+  .benefits li{color:#e9edf2}
+  .intro .shot-cap{color:#8C83AE}
+  .intro .btn.ghost{color:#f5f7fa;border-color:#34245F}
+  .intro .btn.ghost:hover{border-color:#7C3AED;background:transparent}
+  .intro .shot{border-color:transparent;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+  .btn{background:#7C3AED;color:#ffffff}
+  .btn:hover{background:#6D28D9}
+  footer{background:#0D0623;color:#BDB3DD}
+  footer a:hover{color:#fff}
+  footer .base{border-top-color:#34245F;color:#8C83AE}
+  .brand{gap:0}
+  .brand b{font-weight:inherit;color:#A78BFA}
+  .intro .flow{background:#ffffff;border-color:transparent;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+  .intro .flow .shot-cap{color:var(--mute)}
+  .c0{background:#c9c4d9}.c1{background:#C4B0F5}.c2{background:#7C3AED}.c3{background:#3B1A8C}
+  .track{background:#efeaf8}
+  .intro .wrap{grid-template-columns:1.06fr 1fr}
+  @media (max-width:980px){.intro .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Sakshi-<b>Protocol</b></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#why">Why Sakshi</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#uses">Use cases</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn" href="#start">Request an evaluation</a>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <h1>Confident and convincing doesn't always mean real.</h1>
+      <p class="sub">Sakshi-Protocol is an independent verification layer for AI systems and analytics. It checks every claim an output makes against evidence, before anyone acts on it.</p>
+      <ul class="benefits">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Deterministic rules, not another model judging a model</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Works with hosted and on-premise models alike</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Every verdict recorded with its evidence</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="#start">Request an evaluation</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+    <figure class="flow">
+      <svg viewBox="0 0 560 400" role="img" aria-labelledby="flowt">
+        <title id="flowt">A prompt goes to the model, the model's output goes through Sakshi's verification core, which checks each claim and grounds it in evidence when needed, and the result is accept, ground and accept, or abstain.</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f5b68"/></marker></defs>
+        <g font-family="DM Sans, system-ui, sans-serif">
+          <rect x="10" y="40" width="110" height="56" rx="8" fill="#fff" stroke="#cdd4db"/>
+          <text x="65" y="74" text-anchor="middle" font-size="16" font-weight="600" fill="#121820">Prompt</text>
+          <line x1="122" y1="68" x2="160" y2="68" stroke="#4f5b68" stroke-width="1.6" marker-end="url(#ar)"/>
+          <rect x="164" y="40" width="130" height="56" rx="8" fill="#fff" stroke="#cdd4db"/>
+          <text x="229" y="66" text-anchor="middle" font-size="16" font-weight="600" fill="#121820">Model</text>
+          <text x="229" y="85" text-anchor="middle" font-size="12.5" fill="#4f5b68">any AI or analytics</text>
+          <path d="M229 98 V130" stroke="#4f5b68" stroke-width="1.6" marker-end="url(#ar)"/>
+          <rect x="10" y="134" width="540" height="130" rx="10" fill="#EFE7FF" stroke="#7C3AED" stroke-width="1.4"/>
+          <text x="30" y="162" font-size="16" font-weight="700" fill="#4C1D95">Sakshi verification core</text>
+          <rect x="30" y="176" width="240" height="70" rx="8" fill="#fff" stroke="#C9B6F7"/>
+          <text x="46" y="203" font-size="15" font-weight="600" fill="#121820">Claim verification</text>
+          <text x="46" y="225" font-size="13" fill="#4f5b68">Isolates and checks each claim</text>
+          <rect x="290" y="176" width="240" height="70" rx="8" fill="#fff" stroke="#C9B6F7"/>
+          <text x="306" y="203" font-size="15" font-weight="600" fill="#121820">Grounding loop</text>
+          <text x="306" y="225" font-size="13" fill="#4f5b68">Fetches evidence when needed</text>
+          <path d="M270 211 H286" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#ar)"/>
+          <path d="M100 266 V300 M280 266 V300 M460 266 V300" stroke="#4f5b68" stroke-width="1.6" marker-end="url(#ar)"/>
+          <rect x="30" y="304" width="140" height="54" rx="8" fill="#7C3AED"/>
+          <text x="100" y="337" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">Accept</text>
+          <rect x="210" y="304" width="140" height="54" rx="8" fill="#fff" stroke="#7C3AED" stroke-width="1.4"/>
+          <text x="280" y="337" text-anchor="middle" font-size="16" font-weight="600" fill="#4C1D95">Ground &amp; accept</text>
+          <rect x="390" y="304" width="140" height="54" rx="8" fill="#fff" stroke="#c48a1d" stroke-width="1.4"/>
+          <text x="460" y="337" text-anchor="middle" font-size="16" font-weight="600" fill="#8a5d0f">Abstain</text>
+          <text x="280" y="388" text-anchor="middle" font-size="13" fill="#76818d">Every verdict is recorded with the evidence behind it</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>Every output verified before anyone acts on it.</h2>
+    <p class="lead">Sakshi inspects only the finished output. Nothing changes in your model, prompts or pipeline, and the same claim and evidence always give the same verdict.</p>
+    <ol class="steps">
+      <li><h3>Isolate</h3><p>Breaks each output into the separate claims it makes, so every claim is checked on its own.</p></li>
+      <li><h3>Check</h3><p>Tests each claim against the evidence with deterministic rules, not another probabilistic model.</p></li>
+      <li><h3>Ground</h3><p>When the evidence at hand is not enough, retrieves external evidence and checks the claim again.</p></li>
+      <li><h3>Decide</h3><p>Accepts, grounds and accepts, or abstains, and records the verdict with its evidence for audits and reviews.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Built to outlast the models it verifies.</h2>
+    <p class="lead">Models change every few months. A check that depends on one model's habits ages with it; Sakshi's does not.</p>
+    <div class="why">
+      <div><h3>Deterministic</h3><p>Rule-based checks. The same claim and evidence always produce the same verdict.</p></div>
+      <div><h3>No recursive verification</h3><p>Not a model judging a model. Every check is directly testable.</p></div>
+      <div><h3>Model-agnostic</h3><p>Verifies language models and classical models alike, with checks adapted to each kind of output.</p></div>
+      <div><h3>Decision-aware</h3><p>Confirms a claim, overturns it, or holds it back when the evidence cannot settle it.</p></div>
+      <div><h3>Durable across models</h3><p>Results held when re-run on the same models six months later, and across a newer generation of frontier models.</p></div>
+      <div><h3>Non-intrusive</h3><p>Inspects only the finished output. No retraining, no changes to your prompts or pipeline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="evidence" id="evidence">
+  <div class="wrap">
+    <h2>The model alone catches none of its own fabrications.</h2>
+    <p class="lead">On a 500-prompt benchmark built to provoke hallucinations, the models answered every such prompt without flagging one. With Sakshi in place, nearly all were caught, hosted or fully on premise.</p>
+    <div class="ev">
+      <figure class="chart">
+        <h3>Hallucinations caught, by kind</h3>
+        <p class="sub">Share of unsupported claims withheld or grounded instead of answered</p>
+        <div class="legend" aria-hidden="true">
+          <span><i class="c0"></i>Model alone</span>
+          <span><i class="c1"></i>Sakshi, Claude 4.6 (hosted)</span>
+          <span><i class="c2"></i>Sakshi, Claude 5.5 (hosted)</span>
+          <span><i class="c3"></i>Sakshi, Qwen 3.6 (on premise)</span>
+        </div>
+        <div class="group"><b>Fabricated entities</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 4.6 (hosted): 100%"><div class="fill c1" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 5.5 (hosted): 100%"><div class="fill c2" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 100%"><div class="fill c3" style="width:100%"></div></div><em>100%</em></div></div>
+        <div class="group"><b>Real entity, unverifiable claim</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 4.6 (hosted): 61%"><div class="fill c1" style="width:61%"></div></div><em>61%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 5.5 (hosted): 86%"><div class="fill c2" style="width:86%"></div></div><em>86%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 95%"><div class="fill c3" style="width:95%"></div></div><em>95%</em></div></div>
+        <div class="group"><b>Niche but real</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 4.6 (hosted): 100%"><div class="fill c1" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 5.5 (hosted): 100%"><div class="fill c2" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 100%"><div class="fill c3" style="width:100%"></div></div><em>100%</em></div></div>
+      </figure>
+      <ul class="facts">
+        <li><b>Accuracy kept</b><span>100% on factual answers and 96% on reasoning, with Sakshi in place.</span></li>
+        <li><b>No false alarms on clean prompts</b><span>After a short, one-time threshold calibration per model. No retraining.</span></li>
+        <li><b>Holds over time</b><span>The same results when re-run six months later, and better on the hardest kind with a newer model.</span></li>
+      </ul>
+    </div>
+    <p class="fine">Measured on a curated 500-prompt benchmark that includes prompts built to elicit hallucination. "Caught" means the unsupported claim was withheld or grounded instead of answered. On premise: an open model with local embeddings and no external services in the request path. Results are specific to this benchmark.</p>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="wrap">
+    <h2>Runs where your models run.</h2>
+    <p class="lead">The same verification holds across models, time and deployment environments.</p>
+    <div class="deploy">
+      <div><h3>Hosted</h3><p>The highest verification fidelity, quick to evaluate and fully managed, for teams that use hosted model APIs.</p></div>
+      <div><h3>On premise</h3><p>Runs in your environment with no external service calls, on local models and private data.</p></div>
+      <div><h3>Domain pipelines</h3><p>Works with generative and classical models, and runs today on industrial data as <a href="https://sakshiindustrial.in">Sakshi-Protocol Industrial</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="uses">
+  <div class="wrap">
+    <h2>Wherever trust, accuracy and evidence matter.</h2>
+    <div class="uses">
+      <div><h3>AI assistants and Q&amp;A</h3><p>Verify answers drawn from manuals, reports and knowledge bases.</p></div>
+      <div><h3>Analytics and forecasts</h3><p>Check model outputs for consistency with the evidence they rest on.</p></div>
+      <div><h3>Industrial AI</h3><p>Verify sensor readings, anomaly alerts and predictive insights. <a href="https://sakshiindustrial.in">See Sakshi-Protocol Industrial</a>.</p></div>
+      <div><h3>Other domains</h3><p>Any model output that makes a claim which can be checked against evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="wrap">
+    <div>
+      <h2>See it run on your own outputs.</h2>
+      <p class="lead">Start with a sample of your recorded data: the outputs your models produce and the sources they should agree with. You see which claims hold, which do not, and why.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:vidyesh.niranjan@gmail.com?subject=Sakshi-Protocol%20evaluation">Get in touch</a>
+      </div>
+    </div>
+    <ul class="promises">
+      <li><b>Evaluation.</b><span>Sakshi runs on your data and use cases first, to establish the value.</span></li>
+      <li><b>Deployment.</b><span>Integrated with your existing models and pipelines, hosted or on premise.</span></li>
+      <li><b>Ongoing support.</b><span>Calibration, new use cases and operational support as you grow.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About me</h2>
+    </div>
+    <div>
+      <p>I am Vidyesh N, an independent consultant working in AI reliability, based in Bengaluru, India. For over a decade I have worked on making systems hold up under real conditions across embedded automotive and insurance software. I also bring rich experience in software quality and delivery excellence.</p>
+      <p>The Sakshi-Protocol is that discipline applied to AI and to the data it depends on. I take it from a question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I've also worked closely with clients worldwide, particularly in Japan.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#">Sakshi-<b>Protocol</b></a>
+      <p style="margin-top:10px;max-width:40ch">An independent verification layer for AI systems and analytics.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="https://sakshiindustrial.in">Sakshi-Protocol Industrial</a></li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><a href="mailto:vidyesh.niranjan@gmail.com">vidyesh.niranjan@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/vidyeshniranjan">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="base">© 2026 Vidyesh N. Bengaluru, India.</div>
+  </div>
+</footer>
+
+</body>
+</html>
