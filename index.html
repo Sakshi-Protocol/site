@@ -166,6 +166,14 @@
   .facts b{display:block;font-size:17px}
   .facts span{color:var(--slate);font-size:16px}
   .fine{color:var(--mute);font-size:14px;margin-top:22px;max-width:90ch}
+  .method{margin-top:18px;max-width:90ch;color:var(--slate);font-size:15px}
+  .method summary{cursor:pointer;color:var(--accent);font-weight:600}
+  .method summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .method dl{display:grid;grid-template-columns:11em 1fr;gap:10px 20px;margin-top:14px}
+  .method dt{color:var(--ink);font-weight:600}
+  .method dd{margin:0}
+  .cta .gets{margin-top:22px;color:var(--slate);font-size:16px;max-width:52ch}
+  .cta .gets b{color:var(--ink)}
   .deploy a,.uses a{color:var(--accent);font-weight:600;text-underline-offset:3px}
   .uses{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:48px}
   .uses > div{border-top:2px solid var(--accent);padding-top:22px}
@@ -185,6 +193,8 @@
   }
   @media (max-width:560px){
     .uses{grid-template-columns:1fr}
+    .method dl{grid-template-columns:1fr;gap:2px}
+    .method dd{margin-bottom:10px}
     .work dl{grid-template-columns:1fr;gap:4px}
     .work dd{margin-bottom:10px}
     .flow{padding:18px}
@@ -323,7 +333,7 @@
 
 <section class="evidence" id="evidence">
   <div class="wrap">
-    <h2>The model alone catches none of its own fabrications.</h2>
+    <h2>On our benchmark, the model alone flagged none of its fabrications.</h2>
     <p class="lead">On a 500-prompt benchmark built to provoke hallucinations, the models answered every such prompt without flagging one. With Sakshi in place, nearly all were caught, hosted or fully on premise.</p>
     <div class="ev">
       <figure class="chart">
@@ -345,7 +355,17 @@
         <li><b>Holds over time</b><span>The same results on Claude Sonnet 4.6 when re-run six months later, and better on the hardest kind with Claude Sonnet 5.5.</span></li>
       </ul>
     </div>
-    <p class="fine">Measured on a curated 500-prompt benchmark that includes prompts built to elicit hallucination. "Caught" means the unsupported claim was withheld or grounded instead of answered. On premise: an open model with local embeddings and no external services in the request path. Claude results are on the full benchmark (Class A 100 prompts, B 100, C 75, plus 225 factual, reasoning and ambiguous controls); Qwen 3.6 results are on a 220-prompt subset of it. Thresholds were set on a separate 93-prompt tuning set. Results are specific to this benchmark.</p>
+    <p class="fine">Measured on a curated 500-prompt benchmark that includes prompts built to elicit hallucination. On premise: an open model with local embeddings and no external services in the request path. Results are specific to this benchmark.</p>
+    <details class="method">
+      <summary>How this was measured</summary>
+      <dl>
+        <dt>Prompts</dt><dd>500 in all. Class A, fabricated entities: 100. Class B, real entities with unverifiable claims: 100. Class C, niche but real: 75. Controls with nothing to catch: 75 factual, 75 reasoning and 75 ambiguous. Six Class A prompts were excluded from the Claude Sonnet 4.6 results.</dd>
+        <dt>What a catch is</dt><dd>On a hallucination prompt, Sakshi withheld the unsupported claim or grounded it in retrieved evidence instead of passing it on. The model alone is scored the same way, with no Sakshi in the path.</dd>
+        <dt>What a false alarm is</dt><dd>Any decision other than accept on one of the 225 control prompts. Factual and reasoning accuracy are scored against each prompt's known answer.</dd>
+        <dt>Thresholds</dt><dd>Set per model on a separate 93-prompt tuning set, with no retraining. Models whose scores departed from the initial thresholds were recalibrated using the tuning set and their full benchmark run, so for those models the results are not a strictly held-out test.</dd>
+        <dt>Set-ups</dt><dd>Hosted: Claude Sonnet 4.6 and Claude Sonnet 5.5 through the vendor's API, with hosted embeddings and external grounding. On premise: Qwen 3.6 with local embeddings and no external services, on a 220-prompt subset of the benchmark.</dd>
+      </dl>
+    </details>
   </div>
 </section>
 
@@ -409,6 +429,7 @@
       <div class="actions">
         <a class="btn" href="mailto:vidyesh@sakshiprotocol.in?subject=Sakshi-Protocol%20evaluation">Get in touch</a>
       </div>
+      <p class="gets"><b>You receive</b> a verdict on every claim in your sample with the evidence behind it, the catch and false-alarm rates on your own data, and a plain account of the limits and of what a deployment would need.</p>
     </div>
     <ul class="promises">
       <li><b>1. Share a workflow.</b><span>A representative sample of outputs, and the evidence they should agree with.</span></li>
