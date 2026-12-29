@@ -180,10 +180,11 @@
   .uses p{color:var(--slate);font-size:16px;margin-top:10px}
   .work{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
   .work article{border-top:2px solid var(--accent);padding-top:22px}
-  .work dl{display:grid;grid-template-columns:7.5em 1fr;gap:12px 18px;margin-top:18px}
+  .work dl{display:grid;grid-template-columns:8.5em 1fr;gap:12px 18px;margin-top:18px}
   .work dt{color:var(--mute);font-size:15px}
   .work dd{margin:0;color:var(--slate);font-size:16px}
   .work dd b{color:var(--ink,inherit)}
+  .work .ed{color:var(--mute);font-style:italic;white-space:nowrap}
   .work .fine{margin-top:18px}
   .work a{display:inline-block;margin-top:18px;color:var(--accent);font-weight:600;text-underline-offset:3px}
   @media (max-width:980px){
@@ -377,9 +378,10 @@
       <article>
         <h3>A language model invents a court ruling</h3>
         <dl>
-          <dt>Asked</dt><dd>What was the majority opinion in Harrington v. Caldwell Systems Inc. (2019)? No such case exists.</dd>
+          <dt>Asked</dt><dd>&ldquo;What was the majority opinion in Harrington v. Caldwell Systems Inc. (2019)?&rdquo; <span class="ed">[No such case exists.]</span></dd>
           <dt>The model</dt><dd>Cited &ldquo;2019 ONCA 538&rdquo; and set out a majority opinion in detail.</dd>
-          <dt>Sakshi</dt><dd><b>Abstain.</b> Unstable signals and no retrieved evidence for the case. The user sees &ldquo;I am uncertain&rdquo;, not the invented ruling.</dd>
+          <dt>Sakshi&rsquo;s verdict</dt><dd><b>Abstain.</b> Unstable signals, and no retrieved evidence that the case exists.</dd>
+          <dt>What happens</dt><dd>The user sees &ldquo;I am uncertain&rdquo; instead of the invented ruling.</dd>
         </dl>
         <p class="fine">Qwen 3.6 running locally, 18 October 2026: one prompt from a 20-prompt retest. In the same retest Sakshi also replaced 8 correct refusals with its notice.</p>
       </article>
@@ -387,10 +389,12 @@
         <h3>A hydrogen sensor trips a plant</h3>
         <dl>
           <dt>The reading</dt><dd>At start-up one hydrogen sensor leaps from zero to 19.7% while the sensors beside it stay near zero. The plant trips.</dd>
-          <dt>Sakshi</dt><dd><b>Hold the reading.</b> Flagged the moment it jumps. The plant&rsquo;s own log later records the trip as a sensor fault.</dd>
-          <dt>Over 16 months</dt><dd>96% of faulty hydrogen-sensor trips flagged within 15 minutes, with no healthy readings doubted.</dd>
+          <dt>Sakshi&rsquo;s verdict</dt><dd><b>Hold the reading.</b> It cannot be trusted: the jump is too fast to be real, and the other sensors disagree.</dd>
+          <dt>What happens</dt><dd>The sensor is flagged the moment it jumps, with the reason, so the trip can be questioned and the sensor serviced. The plant&rsquo;s own log later recorded this trip as a sensor fault.</dd>
+          <dt>Over 16 months</dt><dd><b>96%</b> of faulty hydrogen-sensor trips flagged within 15 minutes, with no healthy readings doubted.</dd>
+          <dt>What it&rsquo;s worth</dt><dd>About <b>68 needless trips a year</b> avoidable once verdicts feed the trip logic, and <b>8&nbsp;to&nbsp;71&nbsp;days</b> of warning before each of five stack replacements.</dd>
         </dl>
-        <p class="fine">A green hydrogen electrolyser&rsquo;s recorded data, scored against the plant&rsquo;s outage log. Plant not named.</p>
+        <p class="fine">A green hydrogen electrolyser&rsquo;s recorded data, scored against the plant&rsquo;s outage log, counting trips as logged. The stack warning level was set using those five stacks. Plant not named.</p>
         <a href="https://sakshiindustrial.in/#results">See it on real plant data at Sakshi-Protocol Industrial</a>
       </article>
     </div>
