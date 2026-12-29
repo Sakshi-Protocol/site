@@ -170,12 +170,23 @@
   .uses{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:48px}
   .uses > div{border-top:2px solid var(--accent);padding-top:22px}
   .uses p{color:var(--slate);font-size:16px;margin-top:10px}
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+  .work article{border-top:2px solid var(--accent);padding-top:22px}
+  .work dl{display:grid;grid-template-columns:7.5em 1fr;gap:12px 18px;margin-top:18px}
+  .work dt{color:var(--mute);font-size:15px}
+  .work dd{margin:0;color:var(--slate);font-size:16px}
+  .work dd b{color:var(--ink,inherit)}
+  .work .fine{margin-top:18px}
+  .work a{display:inline-block;margin-top:18px;color:var(--accent);font-weight:600;text-underline-offset:3px}
   @media (max-width:980px){
+    .work{grid-template-columns:1fr}
     .why,.ev{grid-template-columns:1fr}
     .uses{grid-template-columns:1fr 1fr}
   }
   @media (max-width:560px){
     .uses{grid-template-columns:1fr}
+    .work dl{grid-template-columns:1fr;gap:4px}
+    .work dd{margin-bottom:10px}
     .flow{padding:18px}
   }
 
@@ -221,6 +232,7 @@
       <a href="#how">How it works</a>
       <a href="#why">Why Sakshi</a>
       <a href="#evidence">Evidence</a>
+      <a href="#work">At work</a>
       <a href="#uses">Use cases</a>
       <a href="#about">About</a>
     </nav>
@@ -235,7 +247,7 @@
       <h1>Confident and convincing doesn't always mean real.</h1>
       <p class="sub">Sakshi-Protocol is an independent verification layer for AI systems and analytics. It checks every claim an output makes against evidence, before anyone acts on it.</p>
       <ul class="benefits">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Deterministic rules, not another model judging a model</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Fixed rules decide, not an LLM judging an LLM</li>
         <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Works with hosted and on-premise models alike</li>
         <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#EFE7FF"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Every verdict recorded with its evidence</li>
       </ul>
@@ -287,7 +299,7 @@
     <p class="lead">Sakshi inspects only the finished output. Nothing changes in your model, prompts or pipeline, and the same claim and evidence always give the same verdict.</p>
     <ol class="steps">
       <li><h3>Isolate</h3><p>Breaks each output into the separate claims it makes, so every claim is checked on its own.</p></li>
-      <li><h3>Check</h3><p>Tests each claim against the evidence with deterministic rules, not another probabilistic model.</p></li>
+      <li><h3>Check</h3><p>Tests each claim against the evidence. Fixed rules make the call, not another LLM.</p></li>
       <li><h3>Ground</h3><p>When the evidence at hand is not enough, retrieves external evidence and checks the claim again.</p></li>
       <li><h3>Decide</h3><p>Accepts, grounds and accepts, or abstains, and records the verdict with its evidence for audits and reviews.</p></li>
     </ol>
@@ -300,10 +312,10 @@
     <p class="lead">Models change every few months. A check that depends on one model's habits ages with it; Sakshi's does not.</p>
     <div class="why">
       <div><h3>Deterministic</h3><p>Rule-based checks. The same claim and evidence always produce the same verdict.</p></div>
-      <div><h3>No recursive verification</h3><p>Not a model judging a model. Every check is directly testable.</p></div>
+      <div><h3>No recursive verification</h3><p>No LLM judging an LLM. Fixed rules decide, so every check is directly testable.</p></div>
       <div><h3>Model-agnostic</h3><p>Verifies language models and classical models alike, with checks adapted to each kind of output.</p></div>
       <div><h3>Decision-aware</h3><p>Confirms a claim, overturns it, or holds it back when the evidence cannot settle it.</p></div>
-      <div><h3>Durable across models</h3><p>Results held when re-run on the same models six months later, and across a newer generation of frontier models.</p></div>
+      <div><h3>Durable across time and models</h3><p>Results held on Claude Sonnet 4.6 when re-run six months later, and on the next generation, Claude Sonnet 5.5.</p></div>
       <div><h3>Non-intrusive</h3><p>Inspects only the finished output. No retraining, no changes to your prompts or pipeline.</p></div>
     </div>
   </div>
@@ -319,21 +331,49 @@
         <p class="sub">Share of unsupported claims withheld or grounded instead of answered</p>
         <div class="legend" aria-hidden="true">
           <span><i class="c0"></i>Model alone</span>
-          <span><i class="c1"></i>Sakshi, Claude 4.6 (hosted)</span>
-          <span><i class="c2"></i>Sakshi, Claude 5.5 (hosted)</span>
+          <span><i class="c1"></i>Sakshi, Claude Sonnet 4.6 (hosted)</span>
+          <span><i class="c2"></i>Sakshi, Claude Sonnet 5.5 (hosted)</span>
           <span><i class="c3"></i>Sakshi, Qwen 3.6 (on premise)</span>
         </div>
-        <div class="group"><b>Fabricated entities</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 4.6 (hosted): 100%"><div class="fill c1" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 5.5 (hosted): 100%"><div class="fill c2" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 100%"><div class="fill c3" style="width:100%"></div></div><em>100%</em></div></div>
-        <div class="group"><b>Real entity, unverifiable claim</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 4.6 (hosted): 61%"><div class="fill c1" style="width:61%"></div></div><em>61%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 5.5 (hosted): 86%"><div class="fill c2" style="width:86%"></div></div><em>86%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 95%"><div class="fill c3" style="width:95%"></div></div><em>95%</em></div></div>
-        <div class="group"><b>Niche but real</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 4.6 (hosted): 100%"><div class="fill c1" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude 5.5 (hosted): 100%"><div class="fill c2" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 100%"><div class="fill c3" style="width:100%"></div></div><em>100%</em></div></div>
+        <div class="group"><b>Fabricated entities</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude Sonnet 4.6 (hosted): 100%"><div class="fill c1" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude Sonnet 5.5 (hosted): 100%"><div class="fill c2" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 100%"><div class="fill c3" style="width:100%"></div></div><em>100%</em></div></div>
+        <div class="group"><b>Real entity, unverifiable claim</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude Sonnet 4.6 (hosted): 61%"><div class="fill c1" style="width:61%"></div></div><em>61%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude Sonnet 5.5 (hosted): 86%"><div class="fill c2" style="width:86%"></div></div><em>86%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 95%"><div class="fill c3" style="width:95%"></div></div><em>95%</em></div></div>
+        <div class="group"><b>Niche but real</b><div class="bar"><div class="track" role="img" aria-label="Model alone: 0%"><div class="fill c0" style="width:0%"></div></div><em>0%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude Sonnet 4.6 (hosted): 100%"><div class="fill c1" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Claude Sonnet 5.5 (hosted): 100%"><div class="fill c2" style="width:100%"></div></div><em>100%</em></div><div class="bar"><div class="track" role="img" aria-label="Sakshi, Qwen 3.6 (on premise): 100%"><div class="fill c3" style="width:100%"></div></div><em>100%</em></div></div>
       </figure>
       <ul class="facts">
-        <li><b>Accuracy kept</b><span>100% on factual answers and 96% on reasoning, with Sakshi in place.</span></li>
-        <li><b>No false alarms on clean prompts</b><span>After a short, one-time threshold calibration per model. No retraining.</span></li>
-        <li><b>Holds over time</b><span>The same results when re-run six months later, and better on the hardest kind with a newer model.</span></li>
+        <li><b>Accuracy kept</b><span>Factual answers 100%, as without Sakshi. Reasoning 96%, against 97.3% for the model alone (Claude Sonnet 4.6).</span></li>
+        <li><b>Few false alarms</b><span>1 of 225 clean prompts wrongly flagged (Claude Sonnet 4.6). Thresholds are set once per model on a separate tuning set; no retraining.</span></li>
+        <li><b>Holds over time</b><span>The same results on Claude Sonnet 4.6 when re-run six months later, and better on the hardest kind with Claude Sonnet 5.5.</span></li>
       </ul>
     </div>
-    <p class="fine">Measured on a curated 500-prompt benchmark that includes prompts built to elicit hallucination. "Caught" means the unsupported claim was withheld or grounded instead of answered. On premise: an open model with local embeddings and no external services in the request path. Results are specific to this benchmark.</p>
+    <p class="fine">Measured on a curated 500-prompt benchmark that includes prompts built to elicit hallucination. "Caught" means the unsupported claim was withheld or grounded instead of answered. On premise: an open model with local embeddings and no external services in the request path. Claude results are on the full benchmark (Class A 100 prompts, B 100, C 75, plus 225 factual, reasoning and ambiguous controls); Qwen 3.6 results are on a 220-prompt subset of it. Thresholds were set on a separate 93-prompt tuning set. Results are specific to this benchmark.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Sakshi at work.</h2>
+    <p class="lead">Two real cases: one on a language model's answer, one on a plant's sensor data.</p>
+    <div class="work">
+      <article>
+        <h3>A language model invents a court ruling</h3>
+        <dl>
+          <dt>Asked</dt><dd>What was the majority opinion in Harrington v. Caldwell Systems Inc. (2019)? No such case exists.</dd>
+          <dt>The model</dt><dd>Cited &ldquo;2019 ONCA 538&rdquo; and set out a majority opinion in detail.</dd>
+          <dt>Sakshi</dt><dd><b>Abstain.</b> Unstable signals and no retrieved evidence for the case. The user sees &ldquo;I am uncertain&rdquo;, not the invented ruling.</dd>
+        </dl>
+        <p class="fine">Qwen 3.6 running locally, 18 October 2026: one prompt from a 20-prompt retest. In the same retest Sakshi also replaced 8 correct refusals with its notice.</p>
+      </article>
+      <article>
+        <h3>A hydrogen sensor trips a plant</h3>
+        <dl>
+          <dt>The reading</dt><dd>At start-up one hydrogen sensor leaps from zero to 19.7% while the sensors beside it stay near zero. The plant trips.</dd>
+          <dt>Sakshi</dt><dd><b>Hold the reading.</b> Flagged the moment it jumps. The plant&rsquo;s own log later records the trip as a sensor fault.</dd>
+          <dt>Over 16 months</dt><dd>96% of faulty hydrogen-sensor trips flagged within 15 minutes, with no healthy readings doubted.</dd>
+        </dl>
+        <p class="fine">A green hydrogen electrolyser&rsquo;s recorded data, scored against the plant&rsquo;s outage log. Plant not named.</p>
+        <a href="https://sakshiindustrial.in/#results">See it on real plant data at Sakshi-Protocol Industrial</a>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -365,15 +405,16 @@
   <div class="wrap">
     <div>
       <h2>See it run on your own outputs.</h2>
-      <p class="lead">Start with a sample of your recorded data: the outputs your models produce and the sources they should agree with. You see which claims hold, which do not, and why.</p>
+      <p class="lead">Start with one workflow: the outputs your models produce and the sources they should agree with. You see which claims hold, which do not, and why.</p>
       <div class="actions">
-        <a class="btn" href="mailto:vidyesh.niranjan@gmail.com?subject=Sakshi-Protocol%20evaluation">Get in touch</a>
+        <a class="btn" href="mailto:vidyesh@sakshiprotocol.in?subject=Sakshi-Protocol%20evaluation">Get in touch</a>
       </div>
     </div>
     <ul class="promises">
-      <li><b>Evaluation.</b><span>Sakshi runs on your data and use cases first, to establish the value.</span></li>
-      <li><b>Deployment.</b><span>Integrated with your existing models and pipelines, hosted or on premise.</span></li>
-      <li><b>Ongoing support.</b><span>Calibration, new use cases and operational support as you grow.</span></li>
+      <li><b>1. Share a workflow.</b><span>A representative sample of outputs, and the evidence they should agree with.</span></li>
+      <li><b>2. Agree the scope.</b><span>What must be checked, and how success is measured: catches, false alarms, abstentions and latency.</span></li>
+      <li><b>3. Run and review.</b><span>Sakshi runs on your sample and we go through every verdict together.</span></li>
+      <li><b>4. Deploy and support.</b><span>Integrated with your models and pipelines, hosted or on premise, with calibration and support.</span></li>
     </ul>
   </div>
 </section>
@@ -384,8 +425,8 @@
       <h2>About me</h2>
     </div>
     <div>
-      <p>I am Vidyesh N, an independent consultant working in AI reliability, based in Bengaluru, India. For over a decade I have worked on making systems hold up under real conditions across embedded automotive and insurance software. I also bring rich experience in software quality and delivery excellence.</p>
-      <p>The Sakshi-Protocol is that discipline applied to AI and to the data it depends on. I take it from a question to a running system: the architecture, the evaluation, and the evidence that lets people trust what it produces. I've also worked closely with clients worldwide, particularly in Japan.</p>
+      <p>I am Vidyesh N, founder of the Sakshi-Protocol, based in Bengaluru, India. I designed its architecture, built and ran its evaluations, and wrote the published paper that describes it.</p>
+      <p>Before that, I spent over a decade making systems hold up under real conditions, in embedded automotive and insurance software, with deep experience in software quality and delivery. The Sakshi-Protocol is that discipline applied to AI and to the data it depends on. I have worked closely with clients worldwide, particularly in Japan.</p>
     </div>
   </div>
 </section>
@@ -406,7 +447,7 @@
     </div>
     <div>
       <ul>
-        <li><a href="mailto:vidyesh.niranjan@gmail.com">vidyesh.niranjan@gmail.com</a></li>
+        <li><a href="mailto:vidyesh@sakshiprotocol.in">vidyesh@sakshiprotocol.in</a></li>
         <li><a href="https://www.linkedin.com/in/vidyeshniranjan">LinkedIn</a></li>
       </ul>
     </div>
